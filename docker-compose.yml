@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:17
+    restart: always
+    environment:
+      POSTGRES_USER: Andrey
+      POSTGRES_PASSWORD: Andrey123
+      POSTGRES_DB: mi_base_de_datos
+    ports:
+      - "5438:5432"
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: andrey@admin.com
+      PGADMIN_DEFAULT_PASSWORD: Andrey123
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
